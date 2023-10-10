@@ -28,10 +28,39 @@ This page aims to present the project and report on its status and functionality
 
 <a name="how-does-it-work"></a>
 ## How does it work?
-- technology
-- Database
-- General Backend architecture
-- core functionality --> backend explained (name of endpoint) + frontend screen
+This section will display the core functionality of the Adaptive Storyfinder and elaborate how the system works.
+
+### Technology
+
+### Database
+
+### Architecture
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
+
+### Core functionality 
+The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called **History feature** allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The **Topic feature** includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the **Search feature**, where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the **Plugin feature** represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences.
+
+
+#### History feature
+
+#### Topic feature
+
+#### Search feature
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png|alt=sentence-transformers]]
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png|alt=optimized-schema]]
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history-article-similarity.png|alt=history-article-similarity]]
+
+
+#### Plugin
+
+--> backend explained (name of endpoint) + frontend screen
 
 You can view a list of the important endpoints [here](2.-Backend-Functionality)
 
@@ -43,6 +72,7 @@ You can view a list of the important endpoints [here](2.-Backend-Functionality)
 
 <a name="how-did-the-project-go"></a>
 ## <span style="color: black;">How did the project go?</span>
+- talk about how the project went from our perspective
 - when and who:: milestones overall + who did what
 - Limitations
 - outlook
