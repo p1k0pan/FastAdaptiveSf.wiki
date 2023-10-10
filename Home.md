@@ -3,9 +3,9 @@ This is the Github Documentation of the Adaptive Storyfinder Project made by Jin
 This page aims to present the project and report on its status and functionality. The [Getting Started](1.-Getting-Started) page contains a step by step guide on how to deploy the project. <br /> <br />
 
 1. [What is the Adaptive Storyfinder Project?](#what-is-the-adaptive-storyfinder-project)
-2. [Why does the Adaptive Storyfinder exist?](#why-does-the-adaptive-storyfinder-exist)
-3. [How does it work?](#how-does-it-work)
-4. [How did the project go?](#how-did-the-project-go)
+2. [**Why does the Adaptive Storyfinder exist?**](#why-does-the-adaptive-storyfinder-exist)
+3. [**How does it work?**](#how-does-it-work)
+4. [**How did the project go?**](#how-did-the-project-go)
 
 
 
@@ -39,7 +39,7 @@ This section will display the core functionality of the Adaptive Storyfinder and
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
 
 ### Core functionality 
-The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [History feature](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the **Search feature**(#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the **Plugin feature**(#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences.
+The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences.
 
 <a name="history-feature"></a>
 #### History feature
