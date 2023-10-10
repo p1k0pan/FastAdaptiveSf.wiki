@@ -1,5 +1,5 @@
 ## Welcome to the FastAdaptiveSf wiki!
-
+[Getting Started](Getting-Started)
 
 1. [What is the Adaptive Storyfinder Project?](#what-is-the-adaptive-storyfinder-project)
 2. [Why does the Adaptive Storyfinder exist?](#why-does-the-adaptive-storyfinder-exist)
@@ -31,14 +31,16 @@
 - General Backend architecture
 - core functionality --> backend explained (name of endpoint) + frontend screen
 
+You can view a list of the important endpoints [here](2.-Backend-Functionality)
+
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
 
 
 
-<span style="color: black;">This text is black.</span>
 <a name="how-did-the-project-go"></a>
-### How did the project go?
+### <span style="color: black;">How did the project go?</span>
 - when and who:: milestones overall + who did what
 - Limitations
 - outlook
