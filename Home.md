@@ -19,9 +19,10 @@ This page aims to present the project and report on its status and functionality
 
 <a name="why-does-the-adaptive-storyfinder-exist"></a>
 ## Why does the Adaptive Storyfinder exist?
-- Motivation
 - Use Cases
 - Problem Statement
+
+### Motivation
 
 
 
