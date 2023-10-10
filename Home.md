@@ -39,7 +39,8 @@ This section will display the core functionality of the Adaptive Storyfinder and
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
 
 ### Core functionality 
-The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences.
+The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences. <br /> <br />
+You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br />
 
 <a name="history-feature"></a>
 #### History feature
@@ -63,14 +64,12 @@ The system shall facilitate the discovery of new, user-specific and therefore me
 <a name="plugin-feature"></a>
 #### Plugin
 
---> backend explained (name of endpoint) + frontend screen
-
-You can view a list of the important endpoints [here](2.-Backend-Functionality)
 
 
+#### Authentication
+Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
-
 
 
 <a name="how-did-the-project-go"></a>
