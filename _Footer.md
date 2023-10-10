@@ -1,1 +1,1 @@
-Project of the course **Web Interfaces for Language Processing Systems** during the **summer semester 2023** - **University of Hamburg**
+Project of the course [**Web Interfaces for Language Processing Systems**](https://www.inf.uni-hamburg.de/en/inst/ab/lt/teaching/ma-projects/master-project-web-interfaces.html) during the **summer semester 2023** - [**University of Hamburg**](https://www.uni-hamburg.de/en.html)
