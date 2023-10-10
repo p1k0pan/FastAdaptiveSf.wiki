@@ -1,4 +1,4 @@
-This is the Github Documentation of the Adaptive Storyfinder Project made by Jingheng Pan, Adrian Lindloff and Lijunnan Bai under the supervision of Xintong Wang from the Language Technology Group of the University of Hamburg. The project is part of the course _Web Interfaces for Language Processing Systems_ during the summer semester 2023. <br /> <br />
+This is the Github Documentation of the Adaptive Storyfinder Project made by Jingheng Pan, Adrian Lindloff and Lijunnan Bai under the supervision of Xintong Wang from the _Language Technology Group_ of the _University of Hamburg_. The project is part of the course _Web Interfaces for Language Processing Systems_ during the summer semester 2023. <br /> <br />
 
 This page aims to present the project and report on its status and functionality. The [Getting Started](1.-Getting-Started) page contains a step by step guide on how to deploy the project. <br /> <br />
 
