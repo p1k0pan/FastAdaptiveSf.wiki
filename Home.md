@@ -2,7 +2,6 @@ This is the Github Documentation of the Adaptive Storyfinder Project made by Jin
 
 This page aims to present the project and report on its status and functionality. The [Getting Started](Getting-Started) page contains a step by step guide on how to deploy the project. <br /> <br />
 
-Structure: <br />
 1. [What is the Adaptive Storyfinder Project?](#what-is-the-adaptive-storyfinder-project)
 2. [Why does the Adaptive Storyfinder exist?](#why-does-the-adaptive-storyfinder-exist)
 3. [How does it work?](#how-does-it-work)
