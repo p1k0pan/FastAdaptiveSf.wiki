@@ -1,13 +1,18 @@
-# FastAdaptiveSf
+Please follow these steps to deploy the system on your local machine.
 
-FastAPI Adaptive Storyfinder
+
+## Remarks
+The system only runs consistently on macOS! Linux can work, but you might encounter severe problems there (including Ubuntu VM´s) and Windows does not work.
+
+
+## Installation
 
 Please download the model and dataset from https://huggingface.co/spaces/AdaptiveStoryfinder/medium_query_topk/tree/main
 and put it on root.
+- Dataset: cleaned_medium_articles_v14.csv
+- Model: corpus_embeddings_v6.pt
 
-Up to date file: `corpus_embeddings_v5.pt`, `cleaned_medium_articles_v14.csv`
-
-## start
+### start
 
 First: Install Python 3.8.16 / Python 3.10 <br />
 
