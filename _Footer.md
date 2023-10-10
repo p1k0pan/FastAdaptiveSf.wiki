@@ -1,1 +1,1 @@
-Web Interfaces for Language Processing Systems_ during the summer semester 2023 - University of Hamburg
+Project of the course **Web Interfaces for Language Processing Systems** during the **summer semester 2023** - **University of Hamburg**
