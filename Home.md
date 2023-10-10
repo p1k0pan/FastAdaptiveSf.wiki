@@ -1,5 +1,5 @@
-## Welcome to the FastAdaptiveSf wiki!
-[Getting Started](Getting-Started)
+This is the Github Documentation of the Adaptive Storyfinder Project made by Jingheng Pan, Adrian Lindloff and Lijunnan Bai under the supervision of Xintong Wang from the Language Technology Group of the University of Hamburg. The project is part of the course _Web Interfaces for Language Processing Systems_ during the summer semester 2023. <br />
+This page aims to present the project and report on its status and functionality. The [Getting Started](Getting-Started) page contains a step by step guide on how to deploy the project. <br />
 
 1. [What is the Adaptive Storyfinder Project?](#what-is-the-adaptive-storyfinder-project)
 2. [Why does the Adaptive Storyfinder exist?](#why-does-the-adaptive-storyfinder-exist)
@@ -11,13 +11,13 @@
 
 
 <a name="what-is-the-adaptive-storyfinder-project"></a>
-### What is the Adaptive Storyfinder Project?
+## What is the Adaptive Storyfinder Project?
 + original concept
 
 
 
 <a name="why-does-the-adaptive-storyfinder-exist"></a>
-### Why does the Adaptive Storyfinder exist?
+## Why does the Adaptive Storyfinder exist?
 - Motivation
 - Use Cases
 - Problem Statement
@@ -25,7 +25,7 @@
 
 
 <a name="how-does-it-work"></a>
-### How does it work?
+## How does it work?
 - technology
 - Database
 - General Backend architecture
@@ -40,7 +40,7 @@ You can view a list of the important endpoints [here](2.-Backend-Functionality)
 
 
 <a name="how-did-the-project-go"></a>
-### <span style="color: black;">How did the project go?</span>
+## <span style="color: black;">How did the project go?</span>
 - when and who:: milestones overall + who did what
 - Limitations
 - outlook
