@@ -13,16 +13,24 @@ This page aims to present the project and report on its status and functionality
 
 <a name="what-is-the-adaptive-storyfinder-project"></a>
 ## What is the Adaptive Storyfinder Project?
-+ original concept
-
+The Adaptive Storyfinder is a personalized content recommendation system which leverages user preferences to fit their needs when looking for new information. In a more literal sense, the system assists in finding new stories in the form of articles. The term adaptive is used for describing the system, because different users will receive different information, tailored to their individual interests. The project was inspiried by the [Storyfinder](https://uhh-lt.github.io/storyfinder/) by Steffen Remus et al. <br />
 
 
 <a name="why-does-the-adaptive-storyfinder-exist"></a>
 ## Why does the Adaptive Storyfinder exist?
-- Use Cases
-- Problem Statement
 
-### Motivation
+_People want to see stuff about things that they like_. We can see aspects of this generic statement on a daily basis, but in today´s online environment it feels more apparent than ever. There are vast amounts of information hidden within the dense jungle that is the internet. It is difficult and time consuming to find content which seems relevant or interesting to oneself. Furthermore, even when this task has been completed successfully and content like for example an intriguing article has been found, it might still be overwhelming with its sheer quantity of more or less irrelevant information. In this next step, a person would like to read the article and focus on desirable sections, especially when they want to focus not necessarily on obtaining a complete understanding of it, but on interesting segments only. <br />
+
+The Adaptive Storyfinder aims to facilitate the process and assist people when they: <br />
+- are trying to discover new information that they actually care about _or_ <br />
+- are trying to orientate themselves within an article and would like to be made aware of potentially interesting parts of it_._ <br /> <br />
+
+
+The objective of the Adaptive Storyfinder is to address these use cases by suggesting reading material which matches the preferences of a specific person and by finding interesting paragraphs of an article according to these preferences.
+This can be achieved by taking the peoples online activity into account. In the scope of this project, the internet is represented by a database of [medium](https://medium.com/) articles. The system realizes the objectives with the help of a Machine Learning model. 
+It can provide a user preference-oriented re-ranking of a search query given by said user to better resonate with each user´s interest. The same approach can be utilized to highlight relevant paragraphs of an article. <br /> 
+Overall the goal of this project is to create a more enjoyable experience and increase the general satisfaction when trying to discover and locate new interesting information. <br /> 
+
 
 
 
