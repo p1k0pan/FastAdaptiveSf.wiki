@@ -60,7 +60,7 @@ The image below displays a simplified rough outline of the system architecture. 
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
 
-Fundamentally, there is a cleaned and modified database of Medium articles which is being used by operations of the Backend. The Backend is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
+Fundamentally, there is a cleaned and modified **database** of Medium articles which is being used by operations of the Backend. The **Backend** is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
 The Backend in a broad sense deals with the realization of all of the core features. This includes User Management, the management and usage of user histories/ website collections, the Re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
 All of these features can be accessed by a user via two different user interface outlets in the Frontend which therefore communicates the Backend through endpoints. The **Website** is realized with Vue and allows for user login and user registration, user preference-oriented re-ranking of search query results, topic recommendations and the upload of websites which make up a big part of the user preference profiles. The **Plugin** is a Chrome Extension and allows for user login, user registration and the automatic upload of a browser history as well as the highlighting of paragraphs. <br />
 
