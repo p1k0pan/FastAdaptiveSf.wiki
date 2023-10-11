@@ -27,7 +27,7 @@ The Adaptive Storyfinder aims to facilitate the process and assist people when t
 
 The objective of the Adaptive Storyfinder is to address these use cases by suggesting reading material which matches the preferences of a specific person and by finding interesting paragraphs of an article according to these preferences.
 This can be achieved by taking the peoples online activity into account. In the scope of this project, the internet is represented by a database of [medium](https://medium.com/) articles. The system realizes the objectives with the help of a Machine Learning model. 
-It can provide a user preference-oriented re-ranking of a search query given by said user to better resonate with each user´s interest. The same approach can be utilized to highlight relevant paragraphs of an article. <br /> 
+It can provide a user preference-oriented re-ranking of a search query´s results given by said user to better resonate with each user´s interest. The same approach can be utilized to highlight relevant paragraphs of an article. <br /> 
 Overall the goal of this project is to create a more enjoyable experience and increase the general satisfaction when trying to discover and locate new interesting information. <br /> 
 
 
@@ -39,11 +39,31 @@ This section will display the core functionality of the Adaptive Storyfinder and
 
 ### Technology
 
+**Backend**:
+- _FastAPI_
+- _Docker_
+- Mainly _PyTorch_ for the Machine Learning (partly _Tensorflow_) + _HuggingFace_
+
+**Frontend**:
+- _Vue.js_ with the Frameworks: _Vuetify_, _BootstrapVue_ and _PrimeVue_
+- Chrome Extension with classic _HTML_ and _CSS_ + _JavaScript_
+
+
+
 ### Database
+The original database can be found [here]. We use this Medium database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) Database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
+In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real medium article website and the plain text.
 
 ### Architecture
 
+The image below displays a simplified rough outline of the system architecture. <br />
+
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
+
+Fundamentally, there is a cleaned and modified database of Medium articles which is being used by operations of the Backend. The Backend is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
+The Backend in a broad sense deals with the realization of all of the core features. This includes User Management, the management and usage of user histories/ website collections, the Re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
+All of these features can be accessed by a user via two different user interface outlets in the Frontend which therefore communicates the Backend through endpoints. The **Website** is realized with Vue and allows for user login and user registration, user preference-oriented re-ranking of search query results, topic recommendations and the upload of websites which make up a big part of the user preference profiles. The **Plugin** is a Chrome Extension and allows for user login, user registration and the automatic upload of a browser history as well as the highlighting of paragraphs. <br />
+
 
 ### Core functionality 
 The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences. <br /> <br />
