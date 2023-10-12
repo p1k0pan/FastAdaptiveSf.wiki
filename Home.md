@@ -101,7 +101,65 @@ Lastly, another minor but very important feature is the authentication of users 
 
 <a name="how-did-the-project-go"></a>
 ## <span style="color: black;">How did the project go?</span>
-- talk about how the project went from our perspective
+
+In section is about providing insights into the timeline of the project. This includes the past milestones, limitations of the current state of the prototype and possible additions in the future. <br />
+
+
+### Milestones
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/milestones.png|alt=milestones]]
+
 - when and who:: milestones overall + who did what
-- Limitations
-- outlook
+- talk about how the project went from our perspective
+
+
+
+
+
+### Limitations
+First of all, the dataset is quite limiting in its size and purpose. 
+Pipeline
+Scale of the dataset
+Re-Rank weights trade-offs 
+User-article topic match score is less convincing due to topic sparsity of articles
+Topic Model
+Not very accurate to assign a topic
+Plugin 
+Paragraphs-article similarity is insufficient to suggest interesting paragraphs to user
+
+
+
+Many result could not match the query perfectly
+Ideally it would not mess with result when query is nothing related to history, but show proper result when then are related
+Plugin: because the the similarity score is too low due to paragraph’s size is too small to extract informations 
+
+
+Pipeline:
+Limited amount of articles, which has an impact on the variance of possible query search results → Our dataset is quite small
+Weight for the individual scores to make up the final search result list of candidates is determined by us and quite random → but we feel like it enhances the algorithm
+Websites mostly have around 1-2 topics → (when 4 topics leads to 4 non-zero values for this vektor) → topic vektor of websites which we use for re-ranking is extremely sparse (but we also used a low weight for this)
+
+
+Topic model: 
+Because of a 250 words limitation of the ML model, we have to split most website texts into multiple parts and every one gets its own topics
+→ combine these topics of the subparts and the just take the topics with the highest calculated score for the website
+
+
+
+Plugin highlight similarity 
+longer paragraphs tend to be recommended fewer, because the the similarity score can be quite low 
+→ short and precise headers f.E. tend to contain a lot of buzzwords
+generally many paragraphs seems to calculate quite a low score
+
+
+
+
+
+
+### Outlook
+
+Include other sources of information beyond the medium dataset
+→ expand dataset with more sources
+
+Generate AI Images for articles
+
+Implement user/ data privacy or at least inform the users about the scope of data usage
