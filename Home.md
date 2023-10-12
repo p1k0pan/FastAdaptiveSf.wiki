@@ -26,7 +26,7 @@ The Adaptive Storyfinder aims to facilitate the process and assist people when t
 
 
 The objective of the Adaptive Storyfinder is to address these use cases by suggesting reading material which matches the preferences of a specific person and by finding interesting paragraphs of an article according to these preferences.
-This can be achieved by taking the peoples online activity into account. In the scope of this project, the internet is represented by a database of [medium](https://medium.com/) articles. The system realizes the objectives with the help of a Machine Learning model. 
+This can be achieved by taking the peoples online activity into account. In the scope of this project, the internet is represented by a database of [Medium](https://medium.com/) articles. The system realizes the objectives with the help of a Machine Learning model. 
 It can provide a user preference-oriented re-ranking of a search query´s results given by said user to better resonate with each user´s interest. The same approach can be utilized to highlight relevant paragraphs of an article. <br /> 
 Overall the goal of this project is to create a more enjoyable experience and increase the general satisfaction when trying to discover and locate new interesting information. <br /> 
 
@@ -51,7 +51,7 @@ This section will display the core functionality of the Adaptive Storyfinder and
 
 
 ### Database
-The original database can be found [here]. We use this Medium database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) Database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
+The original database can be found [here]. We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) Database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
 In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real medium article website and the plain text.
 
 ### Architecture
