@@ -52,7 +52,7 @@ This section will display the core functionality of the Adaptive Storyfinder and
 
 ### Database
 The original database can be found [here]. We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
-In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real medium article website and the plain text.
+In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 Medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real Medium article website and the plain text.
 
 ### Architecture
 
@@ -66,7 +66,7 @@ All of these features can be accessed by a user via two different user interface
 
 
 ### Core functionality 
-The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of medium websites that could be especially interesting according to a users preferences. <br /> <br />
+The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
 You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br />
 
 <a name="history-feature"></a>
@@ -108,49 +108,39 @@ In section is about providing insights into the timeline of the project. This in
 ### Milestones
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/milestones.png|alt=milestones]]
 
+The image above shows the main milestones which we set ourselves for the midterm presentation and in the second half of the project for the final presentation. <br />
+At first we were struggling too find actual approaches on how to proceed with the project. There were many different ideas and inspirations, but we just could not decide on the specific realization. However we were lucky to have the opportunity to act very freely regarding the direction of the project which allowed us to explore the ideas and decide on how we would like to project to look like. The goal of this project stayed the same throughout the timeline, but the realization changed quite a bit over time. Originally, the Adaptive Storyfinder started out with a focus on behavioral data like for example the reading duration of an article by a user. This however changed after the Project Plan Presentation when direction shifted to content-based data such as the browsing history and the specific topics being discussed on it websites. <br />
+Now, with the plans to realize the concept finalized, we started the preparation for the first working prototype by setting up a working environment with user management functionality based on JWT. First the tried this with Django for the Backend and a WikiHow database, this however changed to FastAPI for the Backend and a Medium database quite quickly. With the goal in mind to have a first version of actual user preferences for the re-ranking of articles ready for the Midterm Presentation, we worked on the feature to upload a history file, then on crawling the websites for their text and on completing a schema to re-rank user query search results according to their preferences. The state of the project for the Midterm presentation contained these functionalities along with a basic User Interface made with Vue.js. <br />
+After the Midterm presentation we had some exiting new features planned such as the plugin and the topic recommendation to encourage more exploration.
+
+- furthermore a lot of refining of features such as the history feature and the re-ranking algorithm
+
 - when and who:: milestones overall + who did what
-- talk about how the project went from our perspective
-
-
 
 
 
 ### Limitations
-First of all, the dataset is quite limiting in its size and purpose. 
-Pipeline
-Scale of the dataset
-Re-Rank weights trade-offs 
+First of all, the dataset is quite restricting in its size. Because of the limited amount of articles, the variance of possible query search results can be quite low. This sequentially has an impact on the re-ranking, because if the database does not contain fitting articles at all, the re-ranking of these irrelevant articles will still not lead to an interesting article at the top of the list. <br />
+In the earlier section about the Search feature the mechanism for the re-ranking was explained in detail. For the optimized schema of the mechanism, we assigned three weights to the three main influencing scores which make up the final search result list of candidates. These weights for the individual scores are determined by us and therefore quite arbitrary. However, we tested different variations of the weights and feel like the current configuration enhances the overall re-ranking algorithm. <br />
+
+
 User-article topic match score is less convincing due to topic sparsity of articles
-Topic Model
-Not very accurate to assign a topic
-Plugin 
-Paragraphs-article similarity is insufficient to suggest interesting paragraphs to user
-
-
-
-Many result could not match the query perfectly
-Ideally it would not mess with result when query is nothing related to history, but show proper result when then are related
-Plugin: because the the similarity score is too low due to paragraph’s size is too small to extract informations 
-
-
-Pipeline:
-Limited amount of articles, which has an impact on the variance of possible query search results → Our dataset is quite small
-Weight for the individual scores to make up the final search result list of candidates is determined by us and quite random → but we feel like it enhances the algorithm
 Websites mostly have around 1-2 topics → (when 4 topics leads to 4 non-zero values for this vektor) → topic vektor of websites which we use for re-ranking is extremely sparse (but we also used a low weight for this)
 
 
-Topic model: 
+Topic Model
 Because of a 250 words limitation of the ML model, we have to split most website texts into multiple parts and every one gets its own topics
 → combine these topics of the subparts and the just take the topics with the highest calculated score for the website
+Not very accurate to assign a topic
 
 
-
+Plugin 
+Paragraphs-article similarity is insufficient to suggest interesting paragraphs to user
+Plugin: because the the similarity score is too low due to paragraph’s size is too small to extract informations 
 Plugin highlight similarity 
 longer paragraphs tend to be recommended fewer, because the the similarity score can be quite low 
 → short and precise headers f.E. tend to contain a lot of buzzwords
 generally many paragraphs seems to calculate quite a low score
-
-
 
 
 
