@@ -58,7 +58,7 @@ In the scope of this project is has been cleaned to fit the purpose of the syste
 
 The image below displays a simplified rough outline of the system architecture. <br />
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png|alt=architecture]]
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture].png" alt="architecture]" width="400">
 
 Fundamentally, there is a cleaned and modified **database** of Medium articles which is being used by operations of the Backend. The **Backend** is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
 The Backend in a broad sense deals with the realization of all of the core features. This includes User Management, the management and usage of user histories/ website collections, the Re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
