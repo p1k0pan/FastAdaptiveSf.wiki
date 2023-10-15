@@ -8,6 +8,7 @@ This page aims to present the project and report on its status and functionality
 4. [**How did the project go?**](#how-did-the-project-go)
 
 
+
 <a name="what-is-the-adaptive-storyfinder-project"></a>
 ## What is the Adaptive Storyfinder Project?
 The Adaptive Storyfinder is a personalized content recommendation system which leverages user preferences to fit their needs when looking for new information. In a more literal sense, the system assists in finding new stories in the form of articles. The term adaptive is used for describing the system, because different users will receive different information, tailored to their individual interests. The project was inspiried by the [Storyfinder](https://uhh-lt.github.io/storyfinder/) by Steffen Remus et al. <br />
@@ -104,7 +105,9 @@ We generate new, more meaningful topics for websites which can the be used to en
 To do this, we use a Bert-based pre-trained model for news category classification of 42 categories/ topics (from which we excluded a few which are too specific or unfitting). The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos). <br />
 First of all, we generate these topics for all of the medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done within the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
 
+<p align="center">
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png" alt="top_topics" width="360">
+</p>
 
 The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
