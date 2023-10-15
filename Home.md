@@ -69,14 +69,23 @@ All of these features can be accessed by a user via two different user interface
 The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
 You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br />
 
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/homepage.jpg|alt=homepage]]
+
 <a name="history-feature"></a>
 #### History feature
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png|alt=upload]]
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]
 
 <a name="topic-feature"></a>
 #### Topic feature
 
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg|alt=topic_recommendation]]
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png|alt=top_topics]]
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
+
 The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos).
 
 
