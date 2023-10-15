@@ -11,7 +11,7 @@ This page aims to present the project and report on its status and functionality
 
 <a name="what-is-the-adaptive-storyfinder-project"></a>
 ## What is the Adaptive Storyfinder Project?
-The Adaptive Storyfinder is a personalized content recommendation system which leverages user preferences to fit their needs when looking for new information. In a more literal sense, the system assists in finding new stories in the form of articles. The term adaptive is used for describing the system, because different users will receive different information, tailored to their individual interests. The project was inspiried by the [Storyfinder](https://uhh-lt.github.io/storyfinder/) by Steffen Remus et al. <br />
+The Adaptive Storyfinder is a personalized content recommendation system which leverages user preferences to fit their needs when looking for new information. In a more literal sense, the system assists in finding new stories in the form of articles. <br /> The term adaptive is used for describing the system, because different users will receive different information, tailored to their individual interests. The project was inspiried by the [Storyfinder](https://uhh-lt.github.io/storyfinder/) by Steffen Remus et al. <br />
 
 
 <a name="why-does-the-adaptive-storyfinder-exist"></a>
@@ -53,7 +53,7 @@ We chose all of them because we either have some experiences with them (_PyTorch
 <br />
 
 ### Dataset
-The original dataset can be found [here](https://www.kaggle.com/datasets/dorianlazar/medium-articles-dataset ). We use this [Medium](https://medium.com/) dataset, because it is quite comprehensive and has a good degree of completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) dataset, which turned out to be a lot more limiting for several aspects of the current functionality. <br /> Generally, the Medium articles also seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
+The original dataset can be found [here](https://www.kaggle.com/datasets/dorianlazar/medium-articles-dataset ). We use this [Medium](https://medium.com/) dataset, because it is quite comprehensive and has a good degree of completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) dataset, which turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles also seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
 In the scope of this project the dataset has been cleaned to fit the purpose of the system and modified further by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 Medium articles. <br /> More specifically, the dataset stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real Medium article and the plain text of the article.
 
 
