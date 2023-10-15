@@ -58,7 +58,7 @@ In the scope of this project is has been cleaned to fit the purpose of the syste
 
 The image below displays a simplified rough outline of the system architecture. <br />
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png" alt="architecture" width="400">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png" alt="architecture" width="600">
 
 Fundamentally, there is a cleaned and modified **database** of Medium articles which is being used by operations of the Backend. The **Backend** is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
 The Backend in a broad sense deals with the realization of all of the core features. This includes User Management, the management and usage of user histories/ website collections, the Re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
@@ -82,7 +82,7 @@ There are three different ways on how to upload these information to our server:
 - It can also be uploaded as a separate file containing the URLs. <br />
 - The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. <br />
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="400">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360">
 
 Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user.
 
@@ -101,7 +101,7 @@ First of all, we generate these topics for all of the medium articles of the cle
 
 The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg|alt=topic_recommendation]]
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="500">
 
 Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown.
 
