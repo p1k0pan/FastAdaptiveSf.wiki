@@ -221,13 +221,13 @@ Login page of the extension: <br />
 Login page of the website: <br />
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
 
-As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the User Interface just looks a lot better this way. <br />
+As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the User Interface just looks a lot better this way. <br /> <br />
 
 
 <a name="how-did-the-project-go"></a>
 ## <span style="color: black;">How did the project go?</span>
 
-In section is about providing insights into the timeline of the project. This includes the past milestones, limitations of the current state of the prototype and possible additions in the future. <br />
+In section is about providing insights into the timeline of the project. This includes the past milestones, limitations of the current state of the prototype and possible additions in the future. <br /> 
 
 
 ### Milestones
