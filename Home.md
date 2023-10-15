@@ -89,7 +89,7 @@ There are three different ways on how to upload these information to our server:
 - It can also be uploaded as a separate file containing the URLs. <br />
 - The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. 
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360" style="margin-top:-100px;">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360">
 
 Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user. <br /> <br />
 
@@ -104,13 +104,13 @@ We generate new, more meaningful topics for websites which can the be used to en
 To do this, we use a Bert-based pre-trained model for news category classification of 42 categories/ topics (from which we excluded a few which are too specific or unfitting). The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos). <br />
 First of all, we generate these topics for all of the medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done within the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png" alt="top_topics" width="400">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png" alt="top_topics" width="360">
 
 The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="1000">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="960">
 
-Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown.
+Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown. <br />
 
 
 
@@ -121,8 +121,11 @@ The search feature contains the original idea of re-ranking search results from 
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
 
-<br />
-The following section will explain how the re-ranking works in more detail. <br />
+<br /> <br />
+
+
+**The following section will explain how the re-ranking works in more detail:** <br /> <br />
+
 First of all the concept of Bi-Encoders and Cross-encoder should be understood. <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png|alt=sentence-transformers]]
@@ -131,20 +134,20 @@ The bi-encoder is the common way to calculate similarity as everybody known. We 
 
 While cross-encoder treat two sentences as one pair and pass this pair to BERT, with help of a classifier it results a possibility of how similar two sentences are.
 
-Cross-encoder achieve higher performance than Bi-Encoders; however, they do not scale well for large datasets because it requires sentence pair. So the idea is we used bi-encoder to find a given amount of candidates, then we apply cross-encoder as a re-ranker with combining candidates and query as pairs to find out the most relevance results.
+Cross-encoder achieve higher performance than Bi-Encoders; however, they do not scale well for large datasets because it requires sentence pair. So the idea is we used bi-encoder to find a given amount of candidates, then we apply cross-encoder as a re-ranker with combining candidates and query as pairs to find out the most relevance results. <br /> <br />
 
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
 
 In the schema, we have a query and a dataset. We employed bi-encoder to allow the query to do cos-sim with the dataset and result in the first-rank candidates. Then we combine the query and the first-rank candidates as pairs to apply cross-encoder.
 
-Afterward, it's basically what our system does; we integrate the user history to rerank candidates, so the final result indicates which candidates are most relevant to the user's interest.
+Afterward, it's basically what our system does; we integrate the user history to rerank candidates, so the final result indicates which candidates are most relevant to the user's interest. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
 
-But the real implemented schema is like this. It’s actually integrating user history into the first-rank candidates, so it had nothing to do with re-rank candidates, although in the code, we use the candidates from re-rank, and it turns out they are totally the same if we just integrate user history into the first rank.
+But the real implemented schema is like this. It’s actually integrating user history into the first-rank candidates, so it had nothing to do with re-rank candidates, although in the code, we use the candidates from re-rank, and it turns out they are totally the same if we just integrate user history into the first rank. 
 
-In this case, the result ignores the relevance between the query and articles. Then it comes up a problem that, for example, when the user has a lot of history about healthy stuff, but now the user really wants to search something not about healthy apples but technology apples. He certainly doesn't want to see healthy attributes from history interfering with the results.
+In this case, the result ignores the relevance between the query and articles. Then it comes up a problem that, for example, when the user has a lot of history about healthy stuff, but now the user really wants to search something not about healthy apples but technology apples. He certainly doesn't want to see healthy attributes from history interfering with the results. <br /> <br />
 
 
 
@@ -156,11 +159,11 @@ Also, check out how these scores are calculated.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
 
-We calculate the ratio occurrence of topics from the user and multiply it with the occurrences in multiple articles. Basically, we have 42 values of ratio occurrence and multiply them with every line of occurrence.
+We calculate the ratio occurrence of topics from the user and multiply it with the occurrences in multiple articles. Basically, we have 42 values of ratio occurrence and multiply them with every line of occurrence. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history-article-similarity.png|alt=history-article-similarity]]
 
-We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. 
+We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. <br /> <br />
 
 
 <a name="plugin-feature"></a>
