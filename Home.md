@@ -46,7 +46,7 @@ We use the following core technologies in this project: <br />
 
 **Frontend**:
 - _Vue.js_ with the Frameworks: _Vuetify_, _BootstrapVue_ and _PrimeVue_
-- Chrome Extension with classic _HTML_ and _CSS_ + _JavaScript_
+- Google Chrome extension with classic _HTML_ and _CSS_ + _JavaScript_
 
 We chose all of them because we either have some experiences with them (_PyTorch_ and _Vue.js_), someone in the course recommended them to us directly or indirectly (_FastAPI_), we need them in order to accomplish a project feature (_Tensorflow_) or they are simply incredibly useful and cannot be omitted for any good reason (_Docker_ and _HuggingFace_). We use _HuggingFace_ to store the re-ranking model and the modified dataset. <br />
 
@@ -69,16 +69,16 @@ The image below displays a simplified rough outline of the system architecture. 
 
 Fundamentally, there is a cleaned and modified **dataset** of Medium articles which is being used by operations of the backend. The **backend** is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
 The backend in a broad sense deals with the realization of the functionality of all the core features. This includes user management, the management and usage of user histories/ website collections, the re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
-These features can be accessed by a user via two different user interface outlets in the frontend which communicate with the backend through API endpoints. The **website** is realized with Vue.js and allows for user login and user registration, user preference-oriented re-ranking of search query results, topic recommendations and the upload of websites which make up a big part of the user preference profiles. The **plugin** is a Chrome Extension and allows for user login, user registration and the automatic upload of a browser history as well as the highlighting of paragraphs. <br />
+These features can be accessed by a user via two different user interface outlets in the frontend which communicate with the backend through API endpoints. The **website** is realized with Vue.js and allows for user login and user registration, user preference-oriented re-ranking of search query results, topic recommendations and the upload of websites which make up a big part of the user preference profiles. The **plugin** is a Google Chrome extension and allows for user login, user registration and the automatic upload of a browser history as well as the highlighting of paragraphs. <br />
 
 
 <br />
 
 ### Core functionality 
-The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
-You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br /> <br />
+The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites that they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to discover similar articles, but also helps strengthen the generated user preference profiles. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Google Chrome extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
+You can view a list of the important API endpoints regarding the features [here](2.-Backend-Functionality). <br /> <br />
 
-The image below displays the homepage of the website. The core of the homepage displays the topic recommendations. It also contains a navigation bar with the Login or Logout functionality, a search bar to receive re-ranked results and buttons to upload a user preference as a website history or to see all of the histories of a user which are stored by the system. Clicking on the "Adaptive Storyfinder" title text redirects the user back to this view.
+The image below displays the homepage of the website. The center of the homepage displays the topic recommendations. It also contains a navigation bar with the login or logout functionality, a search bar to enter a query and explore its re-ranked results and buttons to upload a user preference as a history of websites or to see all of the histories of a user which are stored by the system. Clicking on the "Adaptive Storyfinder" title text redirects the user back to the default homepage view.
  
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/homepage.jpg|alt=homepage]]
 
@@ -96,7 +96,7 @@ There are three different ways on how to upload these information to our server:
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360">
 </p>
 
-Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user. <br /> <br />
+Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and it enables a user to view all of its uploaded histories. As you can see below, they are grouped by the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Multiple history uploads for the same date will be combined. Single URLs or the whole history for a day can both be deleted by the user. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]]
 
@@ -105,26 +105,26 @@ Apart from uploading these histories it became an important objective of us to g
 <a name="topic-feature"></a>
 #### Topic feature
 
-We generate new, more meaningful topics for websites which can the be used to enhance the exploration aspect of the system.
+We generate new, more meaningful topics for websites which can then be used to enhance the exploration aspect of the system.
 To do this, we use a Bert-based pre-trained model for news category classification of 42 categories/ topics (from which we excluded a few which are too specific or unfitting). The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos). <br />
-First of all, we generate these topics for all of the Medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done within the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
+First of all, we generate these topics for all of the Medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done with the _topic.py_ in the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
 
 <p align="center">
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png" alt="top_topics" width="360">
 </p>
 
-The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
+The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles that specifically matches the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to a user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The frontend realization of this feature can be seen below.
 
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="960">
 
-Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown. <br />
+Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of different topic recommendations with random articles every time it is being started up. This is why we limit the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the users preferences will be shown. <br />
 
 
 
 <a name="search-feature"></a>
 #### Search feature
 
-The search feature contains the original idea of re-ranking search results from a query according to a users preferences. It should display the most interesting articles at the top. As you can see in the image below, there are also some articles on the right side of the screen. This is because the re-ranking algorithm calculate a score for each of the result candidates/ hits. While the highest scoring articles are being displayed in the first entries of the middle section, below a certain threshold, the remaining articles are simply too different and are scored so low that they can no longer be considered close relatives. The first of these very vaguely related articles will be shown at the right side, while the rest of these remaining articles, the worst ranking ones, are still in the middle section, however they are not displayed initially. These articles at the end of the middle results list are separated from the main results by a button that must be clicked to load them.
+The search feature contains the original idea of re-ranking search results from a query according to a users preferences. It should display the most interesting articles at the top. As you can see in the image below, there are also some articles on the right side of the screen. This is because the re-ranking algorithm calculates a score for each of the result candidates/ hits. While the highest scoring articles are being displayed in the first entries of the middle section, below a certain threshold score, the remaining articles are simply too different and have scores so low that they can no longer be considered close relatives. The first of these very vaguely related articles will be shown at the right side, while the rest of these remaining articles, the worst ranking ones, are still present in the middle section, but they are not displayed initially. These least relevant articles at the end of the middle results list are separated from the most relevant results by a button that must be clicked to load them.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
 
@@ -134,7 +134,7 @@ The search feature contains the original idea of re-ranking search results from 
 
 **The following section will explain how the re-ranking works in more detail:** <br /> <br />
 
-First of all the concept of Bi-Encoders and Cross-encoder should be understood. <br />
+First of all the concept of Bi-Encoders and Cross-Encoders should be understood. <br />
 
 
 
@@ -143,27 +143,28 @@ First of all the concept of Bi-Encoders and Cross-encoder should be understood. 
 </p>
 
 
-The bi-encoder is the common way to calculate similarity as everybody known. We pass two sentences independently to obtain their own embeddings then do cos-sim calculation with these two embeddings.
+The Bi-Encoder is the common way to calculate a similarity. We pass two sentences independently to obtain their own embeddings and then perform a cosine similarity calculation with these two embeddings.
 
-While cross-encoder treat two sentences as one pair and pass this pair to BERT, with help of a classifier it results a possibility of how similar two sentences are.
+The Cross-Encoder treats two sentences as one pair and passes this pair to a BERT model. With help of a classifier this results in a possibility of how similar the two sentences are.
 
-Cross-encoder achieve higher performance than Bi-Encoders; however, they do not scale well for large datasets because it requires sentence pair. So the idea is we used bi-encoder to find a given amount of candidates, then we apply cross-encoder as a re-ranker with combining candidates and query as pairs to find out the most relevance results. <br /> <br />
+Cross-Encoders generally achieve a higher performance than Bi-Encoders, however they do not scale well for large datasets, because they require the mentioned sentence pairs. Our idea is to use a Bi-Encoder to find a given amount of candidates and then apply a Cross-Encoder as a "re-ranker" by combining candidates and the query as pairs to find the most relevant search results. <br /> <br />
 
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
 
-In the schema, we have a query and a dataset. We employed bi-encoder to allow the query to do cos-sim with the dataset and result in the first-rank candidates. Then we combine the query and the first-rank candidates as pairs to apply cross-encoder.
 
-Afterward, it's basically what our system does; we integrate the user history to rerank candidates, so the final result indicates which candidates are most relevant to the user's interest. <br /> <br />
+In the displayed schema, we have a query and a dataset. The Bi-Encoder is used to allow the query to perform a cosine similarity calculation with the dataset entries and the results from the first calculated re-ranking candidates. Then we combine the query and these first calculated re-ranking candidates as pairs to apply the Cross-Encoder. This is the ideal schema the way we thought about it at first.
+
+Afterwards, we try to integrate the user history into the newly calculated re-ranking candidates, so the final result indicates which candidates are the most relevant to the user's interest. <br /> <br />
 
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
 
-But the real implemented schema is like this. It’s actually integrating user history into the first-rank candidates, so it had nothing to do with re-rank candidates, although in the code, we use the candidates from re-rank, and it turns out they are totally the same if we just integrate user history into the first rank. 
+In reality we implemented a schema like this. It’s actually integrating the user history into the first calculated re-ranking candidates, so the newly calculated re-ranking candidates by the Cross-Encoder are just omitted.
 
-In this case, the result ignores the relevance between the query and articles. Then it comes up a problem that, for example, when the user has a lot of history about healthy stuff, but now the user really wants to search something not about healthy apples but technology apples. He certainly doesn't want to see healthy attributes from history interfering with the results. <br /> <br />
+In this case, the result ignores the relevance between the query and articles which then leads to certain problems. For example, when the user has a lot of websites in the uploaded histories about health-related articles, but now the user really wants to search for something unrelated to health, for instance for "apples", but the technology company instead of the healthy fruit. With this schema, the technology-related candidates would not stand a chance in the final re-ranked results against the healthy fruit-related candidates. <br /> <br />
 
 ---
 
