@@ -74,11 +74,17 @@ You can view a list of the important endpoints regarding the features [here](2.-
 
 <a name="topic-feature"></a>
 #### Topic feature
+
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
 The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos).
 
 
 <a name="search-feature"></a>
 #### Search feature
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png|alt=sentence-transformers]]
 
@@ -113,13 +119,15 @@ Also check out how these score calculate
 <a name="plugin-feature"></a>
 #### Plugin
 
-
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg|alt=plugin_highlighting]]
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/highlight_example.jpg|alt=highlight_example]]
 
 #### Authentication
 Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
 
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg|alt=plugin_login]]
 
 <a name="how-did-the-project-go"></a>
 ## <span style="color: black;">How did the project go?</span>
