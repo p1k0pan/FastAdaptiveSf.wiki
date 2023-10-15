@@ -135,6 +135,7 @@ The bi-encoder is the common way to calculate similarity as everybody known. We 
 While cross-encoder treat two sentences as one pair and pass this pair to BERT, with help of a classifier it results a possibility of how similar two sentences are.
 
 Cross-encoder achieve higher performance than Bi-Encoders; however, they do not scale well for large datasets because it requires sentence pair. So the idea is we used bi-encoder to find a given amount of candidates, then we apply cross-encoder as a re-ranker with combining candidates and query as pairs to find out the most relevance results. <br /> <br />
+
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
@@ -142,6 +143,7 @@ Cross-encoder achieve higher performance than Bi-Encoders; however, they do not 
 In the schema, we have a query and a dataset. We employed bi-encoder to allow the query to do cos-sim with the dataset and result in the first-rank candidates. Then we combine the query and the first-rank candidates as pairs to apply cross-encoder.
 
 Afterward, it's basically what our system does; we integrate the user history to rerank candidates, so the final result indicates which candidates are most relevant to the user's interest. <br /> <br />
+
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
@@ -149,6 +151,7 @@ Afterward, it's basically what our system does; we integrate the user history to
 But the real implemented schema is like this. It’s actually integrating user history into the first-rank candidates, so it had nothing to do with re-rank candidates, although in the code, we use the candidates from re-rank, and it turns out they are totally the same if we just integrate user history into the first rank. 
 
 In this case, the result ignores the relevance between the query and articles. Then it comes up a problem that, for example, when the user has a lot of history about healthy stuff, but now the user really wants to search something not about healthy apples but technology apples. He certainly doesn't want to see healthy attributes from history interfering with the results. <br /> <br />
+
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png|alt=optimized-schema]]
@@ -156,6 +159,7 @@ In this case, the result ignores the relevance between the query and articles. T
 In the optimized version, we decide to consider the re-rank score, history-article similarity, and get the final result by adding up with weights. Besides, we introduce a user-article topic match score, which is used to indicate how the user's topic preference matches an article's topic, and also add up with weights.
 
 Also, check out how these scores are calculated. <br /> <br />
+
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
