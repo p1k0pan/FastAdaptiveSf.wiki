@@ -196,7 +196,9 @@ Lastly, another minor but very important feature is the authentication of users 
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
+<div class="center">
+  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
+</div>
 
 <a name="how-did-the-project-go"></a>
 ## <span style="color: black;">How did the project go?</span>
