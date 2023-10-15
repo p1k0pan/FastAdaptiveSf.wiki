@@ -121,27 +121,12 @@ After the Midterm presentation we had some exiting new features planned such as 
 
 ### Limitations
 First of all, the dataset is quite restricting in its size. Because of the limited amount of articles, the variance of possible query search results can be quite low. This sequentially has an impact on the re-ranking, because if the database does not contain fitting articles at all, the re-ranking of these irrelevant articles will still not lead to an interesting article at the top of the list. <br />
-In the earlier section about the Search feature the mechanism for the re-ranking was explained in detail. For the optimized schema of the mechanism, we assigned three weights to the three main influencing scores which make up the final search result list of candidates. These weights for the individual scores are determined by us and therefore quite arbitrary. However, we tested different variations of the weights and feel like the current configuration enhances the overall re-ranking algorithm. <br />
+In the earlier section about the Search feature the mechanism for the re-ranking was explained in detail. For the optimized schema of the mechanism, we assigned three weights to the three main influencing scores which make up the final search result list of candidates. These weights for the individual scores are determined by us and therefore quite arbitrary. However, we tested different variations of the weights and feel like the current configuration enhances the overall re-ranking algorithm. <br /> Another related limitation lies within the so called 
+"User-article topic match score" which makes up a portion of the final re-ranking score. It considers generated topics for the candidate results, however  usually websites only get around 1 or 2 topics assigned to them. The topic vektor of a website is therefore quite sparse and does not contain a lot of information, which makes this score less relevant for the overall re-ranking score. We try to control its impact by keeping the weight quite small, which worked good so far. <br /> <br />
 
+The model to generate the topics has some limitations as well. It can only generate topics for text segments with a maximal amount of 250 words. In an effort to make the assignment of topics more reliable, we split the text of the dataset websites into multiple parts of 250 words and every part gets its own topics generated for it. We then combine these topics of all the parts of a website and the just take the topics with the highest calculated score (with a maximum of 4 topics) for the website. In conclusion, the topic model will not always be very accurate and this method tries to assist in this. <br /> <br />
 
-User-article topic match score is less convincing due to topic sparsity of articles
-Websites mostly have around 1-2 topics → (when 4 topics leads to 4 non-zero values for this vektor) → topic vektor of websites which we use for re-ranking is extremely sparse (but we also used a low weight for this)
-
-
-Topic Model
-Because of a 250 words limitation of the ML model, we have to split most website texts into multiple parts and every one gets its own topics
-→ combine these topics of the subparts and the just take the topics with the highest calculated score for the website
-Not very accurate to assign a topic
-
-
-Plugin 
-Paragraphs-article similarity is insufficient to suggest interesting paragraphs to user
-Plugin: because the the similarity score is too low due to paragraph’s size is too small to extract informations 
-Plugin highlight similarity 
-longer paragraphs tend to be recommended fewer, because the the similarity score can be quite low 
-→ short and precise headers f.E. tend to contain a lot of buzzwords
-generally many paragraphs seems to calculate quite a low score
-
+Finally, the highlighting functionality of the plugin has some problems with its accuracy too. The "Paragraphs-article" similarity is insufficient to consistently suggest interesting paragraphs to a users preferences. This score is extremely low most of the time, especially for longer paragraphs, which leads to very few recommended and highlighted paragraphs. Especially the long paragraphs tend to be recommended less, because short and precise paragraphs like for example headlines usually contain a much higher density of important buzzwords which potentially match the user preferences. <br />
 
 
 
