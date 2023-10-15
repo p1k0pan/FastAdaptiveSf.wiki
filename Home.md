@@ -8,10 +8,6 @@ This page aims to present the project and report on its status and functionality
 4. [**How did the project go?**](#how-did-the-project-go)
 
 
-![plugin_login](https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg){width=300px height=400px style="float:right"}
-
-
-
 <a name="what-is-the-adaptive-storyfinder-project"></a>
 ## What is the Adaptive Storyfinder Project?
 The Adaptive Storyfinder is a personalized content recommendation system which leverages user preferences to fit their needs when looking for new information. In a more literal sense, the system assists in finding new stories in the form of articles. The term adaptive is used for describing the system, because different users will receive different information, tailored to their individual interests. The project was inspiried by the [Storyfinder](https://uhh-lt.github.io/storyfinder/) by Steffen Remus et al. <br />
@@ -197,9 +193,9 @@ Lastly, another minor but very important feature is the authentication of users 
 The first image below displays how the login page looks like for the plugin, while the second one shows the login page of the website.
 The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside.
 
-<div style="text-align: center;">
+<p align="center">
     <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
-</div>
+</p>
 
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
 
