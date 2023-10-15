@@ -192,11 +192,16 @@ It works on medium pages, its hard to extract pages pages html ids → look at t
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/highlight_example.jpg|alt=highlight_example]]
 
 #### Authentication
-Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality.
-
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
+Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality and an access or conditionally a refresh token are required to perform important actions with the Backend. <br />
+The first image below displays how the login page looks like for the plugin, while the second one shows the login page of the website.
+The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside.
 
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
+
+ <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
+
+As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the User Interface just looks a lot better this way. <br />
 
 
 <a name="how-did-the-project-go"></a>
@@ -217,12 +222,6 @@ The topic feature was implemented to add new, more meaningful topics for our dat
 
 
 
-
-
-- when and who:: milestones overall + who did what
-
-
-
 <a name="limitations"></a>
 ### Limitations
 First of all, the dataset is quite restricting in its size. Because of the limited amount of articles, the variance of possible query search results can be quite low. This sequentially has an impact on the re-ranking, because if the database does not contain fitting articles at all, the re-ranking of these irrelevant articles will still not lead to an interesting article at the top of the list. <br />
@@ -237,9 +236,10 @@ Finally, the highlighting functionality of the plugin has some problems with its
 
 ### Outlook
 
-Include other sources of information beyond the medium dataset
-→ expand dataset with more sources
+The project has multiple potential features which we find very interesting or useful, but could not realized within the timeline of the project. The most obvious one is to extend the dataset we use and build a database of articles/ websites which contains many different sources of information. It could furthermore be designed more dynamic to update itself with new entries in the future. This would greatly increases the possibilities for exploration. <br />
+Another addition we find quite intriguing is to use a Machine Learning model to generate thumbnails or more images for the articles. This seems especially useful when the thumbnail is missing or not compatible anymore. />
+A feature which we almost implemented is a summary function which uses another Machine Learning model to create summaries of the articles in our database and display them when asked for. We briefly tried a summarization model which another work group of this course used, however we could not integrate it to our system. We thought about using the well known model ChatGPT, but were uncertain about the license requirements and therefore decided to not focus on this feature any longer. />
+There are a lot more possible feature to name here, however the last one which seems extremely important to us is user and data privacy in general. This is not relevant, because the system is only meant to be a prototype, however in a real setting this would be of utmost importance. Since we deal with sensible data like a users history (despite the fact that it is a conscious decision by a user) it would be very relevant to make sure this data is save within our system. A cheaper alternative is to inform the users extensively about the scope of data usage by the system. /> 
 
-Generate AI Images for articles
+Overall there is a lot of material regarding this project to expand on and the future is not yet decided. Working on this project was an insightful learning experience for us and for most of the time we had fun doing so. />
 
-Implement user/ data privacy or at least inform the users about the scope of data usage
