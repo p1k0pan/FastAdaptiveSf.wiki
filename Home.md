@@ -211,12 +211,14 @@ This screenshot contains one example of a paragraph, which is a headline in this
 #### Authentication
 Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality and an access or conditionally a refresh token are required to perform important actions with the Backend. <br />
 The first image below displays how the login page looks like for the plugin, while the second one shows the login page of the website.
-The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside.
+The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside. <br />
 
+Login page of the extension: <br />
 <p align="center">
     <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
 </p>
 
+Login page of the website: <br />
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
 
 As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the User Interface just looks a lot better this way. <br />
