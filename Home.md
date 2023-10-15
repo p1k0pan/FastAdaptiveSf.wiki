@@ -186,12 +186,18 @@ We have 30 histories and 10 candidates. So each candidate would do similarity wi
 The purpose of the Plugin is to provide visibly highlighted sections to the users by injecting them to a website. The highlighted paragraphs are meant to be especially interesting to a specific user according to the users preferences. This can be achieved with the same model that we use for the re-ranking. First of all embeddings of all of the paragraphs of a website are created which can then be compared to the user preferences. It works like a downsized version of the re-ranking process. A threshold for the calculated similarity score decides which paragraphs get highlighted. The highlighting only works for medium pages right now, as we could not figure out how to generically extract the page IDs for any website. <br />
 The image below shows how the plugin looks like, when the highlighting feature is activated. It can be deactivated by just clicking on the highlight button in the center. Additionally, there is an icon button in the top left corner which allows a user to automatically upload the Google Chrome browser history for a selected time period.
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg|alt=plugin_highlighting]]
+
+<p align="center">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg" alt="plugin_highlighting" width="600">
+</p>
 
 
 This screenshot contains one example of a paragraph, which is a headline in this case, being highlighted. Because the paragraph consist of the buzzwords: "apple fruit benefits", the current users preferences might contain a lot of websites and articles related to healthy food and its benefits for the human body.
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/highlight_example.jpg|alt=highlight_example]]
+
+<p align="center">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/highlight_example.jpg" alt="highlight_example" width="600">
+</p>
 
 
 
