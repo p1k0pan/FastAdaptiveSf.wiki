@@ -74,6 +74,7 @@ The image below displays the homepage of the website. The core of the homepage d
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/homepage.jpg|alt=homepage]]
 
 <br />
+
 <a name="history-feature"></a>
 #### History feature
 
@@ -91,6 +92,7 @@ Apart from uploading these histories it became an important objective of us to g
 
 
 <br />
+
 <a name="topic-feature"></a>
 #### Topic feature
 
@@ -102,59 +104,63 @@ First of all, we generate these topics for all of the medium articles of the cle
 
 The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="700">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg" alt="topic_recommendation" width="1000">
 
 Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown.
 
 
 <br />
+
 <a name="search-feature"></a>
 #### Search feature
 
-
-
-Search feature: Search with a query that is interesting to you
-
-The Search features always rerankings the given search query hits
-→ with available user histories these will also be factored in to generate results
-     Not only relevant list results, but also one sorted according to a users preferences
-
-
-
+The search feature contains the original idea of re-ranking search results from a query according to a users preferences. It should display the most interesting articles at the top. As you can see in the image below, there are also some articles on the right side of the screen. This is because the re-ranking algorithm calculate a score for each of the result candidates/ hits. While the highest scoring articles are being displayed in the first entries of the middle section, below a certain threshold, the remaining articles are simply too different and are scored so low that they can no longer be considered close relatives. The first of these very vaguely related articles will be shown at the right side, while the rest of these remaining articles, the worst ranking ones, are still in the middle section, however they are not displayed initially. These articles at the end of the middle results list are separated from the main results by a button that must be clicked to load them.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
 
+<br />
+The following section will explain how the re-ranking works in more detail. <br />
+First of all the concept of Bi-Encoders and Cross-encoder should be understood. <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png|alt=sentence-transformers]]
 
-- bi-encoder is the common way to calculate similarity as everybody known. We pass two sentences independently to obtain their own embeddings then do cos-sim calculation with these two embeddings
-- while cross-encoder treat two sentences as one pair and pass this pair to BERT, with help of a classifier it results a possibility of how similar two sentences are.
-- cross-encoder achieve higher performance than Bi-Encoders, however, they do not scale well for large datasets, because it requires sentence pair. So the idea is we used bi-encoder to find given amount of candidates, then we apply cross-encoder as re-ranker with combining candidates and query as pairs to find out the most relevance results.
+The bi-encoder is the common way to calculate similarity as everybody known. We pass two sentences independently to obtain their own embeddings then do cos-sim calculation with these two embeddings.
+
+While cross-encoder treat two sentences as one pair and pass this pair to BERT, with help of a classifier it results a possibility of how similar two sentences are.
+
+Cross-encoder achieve higher performance than Bi-Encoders; however, they do not scale well for large datasets because it requires sentence pair. So the idea is we used bi-encoder to find a given amount of candidates, then we apply cross-encoder as a re-ranker with combining candidates and query as pairs to find out the most relevance results.
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
 
-- In the schema we have query and dataset, we employed bi-encoder to allow query to do cos-sim with dataset and result the first rank candidates. Then we combine query and first rank candidates as pairs to apply cross-encoder.
-- Afterwards it’s basically what our system do, we integrate the user history into rerank candidates, so the final result indicate which candidates are most relevant to user interest.
+In the schema, we have a query and a dataset. We employed bi-encoder to allow the query to do cos-sim with the dataset and result in the first-rank candidates. Then we combine the query and the first-rank candidates as pairs to apply cross-encoder.
+
+Afterward, it's basically what our system does; we integrate the user history to rerank candidates, so the final result indicates which candidates are most relevant to the user's interest.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
 
-- But the real implemented schema is like this. It’s actually integrating user history to the first rank candidates, so it had nothing to do with re-rank candidates, although in code we use the candidates from re-rank and it turns out they are totally same if we just integrate user history into first rank.
-- In this case the result ignore the relevance between query and articles. Then it comes up a problem that for example, when user have a lot of history about healthy stuff, but now user really want to search something not about healthy apple but technology apple, He certainly doesn't want to see healthy attributes from history interfere with the results.
+But the real implemented schema is like this. It’s actually integrating user history into the first-rank candidates, so it had nothing to do with re-rank candidates, although in the code, we use the candidates from re-rank, and it turns out they are totally the same if we just integrate user history into the first rank.
+
+In this case, the result ignores the relevance between the query and articles. Then it comes up a problem that, for example, when the user has a lot of history about healthy stuff, but now the user really wants to search something not about healthy apples but technology apples. He certainly doesn't want to see healthy attributes from history interfering with the results.
+
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png|alt=optimized-schema]]
 
-- In optimized version, we decide to consider re-rank score, history-article similarity and get the final result by adding up with weights. Beside we introduce a user-article topic match score which used to indicate how the user’s topic preference match to an article’s topic and also add up with weights
+In the optimized version, we decide to consider the re-rank score, history-article similarity, and get the final result by adding up with weights. Besides, we introduce a user-article topic match score, which is used to indicate how the user's topic preference matches an article's topic, and also add up with weights.
 
-Also check out how these score calculate
+Also, check out how these scores are calculated.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
 
-- We calculate the ratio occurrence of topics from user and multiply it with the occurrences in multiple articles. Basically we have 42 values of ratio occurrence and multiply it with every line of occurrence
+We calculate the ratio occurrence of topics from the user and multiply it with the occurrences in multiple articles. Basically, we have 42 values of ratio occurrence and multiply them with every line of occurrence.
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history-article-similarity.png|alt=history-article-similarity]]
-- We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. 
+
+We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. 
 
 <br />
+
 <a name="plugin-feature"></a>
 #### Plugin
 
