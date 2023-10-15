@@ -67,26 +67,45 @@ All of these features can be accessed by a user via two different user interface
 
 ### Core functionality 
 The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
-You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br />
+You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br /> <br />
 
-
+The image below displays the homepage of the website. The core of the homepage displays the topic recommendations. It also contains a navigation bar with the Login or Logout functionality, a search bar to receive re-ranked results and buttons to upload a user preference as a website history or to see all of the histories of a user which are stored by the system. Clicking on the "Adaptive Storyfinder" title text redirects the user back to this view.
+ 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/homepage.jpg|alt=homepage]]
 
 <a name="history-feature"></a>
 #### History feature
 
+We leverage the user history or a selection of interesting websites to create user preference profiles. <br />
+There are three different ways on how to upload these information to our server: <br />
+- In the plugin, the Google Chrome browser history can be uploaded automatically with a variable timespan. <br />
+- It can also be uploaded as a separate file containing the URLs. <br />
+- The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. <br />
+
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png|alt=upload]]
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]
+
+Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user.
+
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]]
+
+
 
 <a name="topic-feature"></a>
 #### Topic feature
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg|alt=topic_recommendation]]
+We generate new, more meaningful topics for websites which can the be used to enhance the exploration aspect of the system.
+To do this, we use a Bert-based pre-trained model for news category classification of 42 categories/ topics (from which we excluded a few which are too specific or unfitting). The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos). <br />
+First of all, we generate these topics for all of the medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done within the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
+
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png|alt=top_topics]]
 
+The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
-The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos).
+[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/topic_recommendation.jpg|alt=topic_recommendation]]
+
+Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown.
+
 
 
 <a name="search-feature"></a>
@@ -162,6 +181,7 @@ The topic feature was implemented to add new, more meaningful topics for our dat
 
 
 
+<a name="limitations"></a>
 ### Limitations
 First of all, the dataset is quite restricting in its size. Because of the limited amount of articles, the variance of possible query search results can be quite low. This sequentially has an impact on the re-ranking, because if the database does not contain fitting articles at all, the re-ranking of these irrelevant articles will still not lead to an interesting article at the top of the list. <br />
 In the earlier section about the Search feature the mechanism for the re-ranking was explained in detail. For the optimized schema of the mechanism, we assigned three weights to the three main influencing scores which make up the final search result list of candidates. These weights for the individual scores are determined by us and therefore quite arbitrary. However, we tested different variations of the weights and feel like the current configuration enhances the overall re-ranking algorithm. <br /> Another related limitation lies within the so called 
