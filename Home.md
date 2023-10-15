@@ -63,7 +63,9 @@ In the scope of this project is has been cleaned to fit the purpose of the syste
 
 The image below displays a simplified rough outline of the system architecture. <br />
 
+<p align="center">
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/architecture.png" alt="architecture" width="600">
+</p>
 
 Fundamentally, there is a cleaned and modified **database** of Medium articles which is being used by operations of the Backend. The **Backend** is realized with FastAPI and Python, but it also includes Machine Learning models via HuggingFace. <br />
 The Backend in a broad sense deals with the realization of all of the core features. This includes User Management, the management and usage of user histories/ website collections, the Re-ranking process, the topic recommendation and the highlighting of paragraphs. <br />
@@ -90,7 +92,9 @@ There are three different ways on how to upload these information to our server:
 - It can also be uploaded as a separate file containing the URLs. <br />
 - The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. 
 
+<p align="center">
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360">
+</p>
 
 Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user. <br /> <br />
 
