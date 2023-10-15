@@ -196,10 +196,9 @@ Lastly, another minor but very important feature is the authentication of users 
 The first image below displays how the login page looks like for the plugin, while the second one shows the login page of the website.
 The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside.
 
- <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400">
+ <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg" alt="plugin_login" width="300" height="400" style="margin-left: 30px;">
 
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png|alt=login]]
 
 As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the User Interface just looks a lot better this way. <br />
 
