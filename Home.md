@@ -8,6 +8,7 @@ This page aims to present the project and report on its status and functionality
 4. [**How did the project go?**](#how-did-the-project-go)
 
 
+![plugin_login](https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_login.jpg){width=300px height=400px style="float:right"}
 
 
 
