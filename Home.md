@@ -123,6 +123,7 @@ The search feature contains the original idea of re-ranking search results from 
 
 <br /> <br /> <br />
 
+---
 
 **The following section will explain how the re-ranking works in more detail:** <br /> <br />
 
@@ -170,6 +171,7 @@ We calculate the ratio occurrence of topics from the user and multiply it with t
 
 We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. <br /> <br />
 
+---
 
 <a name="plugin-feature"></a>
 #### Plugin
