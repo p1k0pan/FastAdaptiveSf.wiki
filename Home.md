@@ -172,27 +172,25 @@ In this case, the result ignores the relevance between the query and articles wh
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png" alt="optimized-schema" width="600">
 </p>
 
-In the optimized version, we decide to consider the re-rank score, history-article similarity, and get the final result by adding up with weights. Besides, we introduce a user-article topic match score, which is used to indicate how the user's topic preference matches an article's topic, and also add up with weights.
-
-Also, check out how these scores are calculated. <br /> <br />
+In the optimized version, we decided to consider the re-rank score, the history-article similarity and the so called user-article topic match score and get the final result by adding them up with individual weights. The newly introduced user-article topic match score is used to indicate how the users topic preferences match an articles topics. The next part explains how the history-article similarity and the user-article topic match score are calculated. <br /> <br />
 
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
 
-We calculate the ratio occurrence of topics from the user and multiply it with the occurrences in multiple articles. Basically, we have 42 values of ratio occurrence and multiply them with every line of occurrence. <br /> <br />
+For the user-article topic match score, we calculate the occurrence ratio of topics for a user and multiply it with the occurrences of topics in multiple articles. We basically have 42 values for the occurrence ratio (because there is a maximum amount of 42 different topics) and multiply them with every topic occurrence for the articles. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history-article-similarity.png|alt=history-article-similarity]]
 
-We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. <br /> <br />
+For the history-article similarity, we can see 30 history sites and 10 result candidates in this example. Each candidate performs a similarity calculation with every history site which results in each article having a similarity score with the 30 history sites. <br /> <br />
 
 ---
 
 <a name="plugin-feature"></a>
 #### Plugin
 
-The purpose of the plugin is to provide visibly highlighted sections to the users by injecting them to a website. The highlighted paragraphs are meant to be especially interesting to a specific user according to the users preferences. This can be achieved with the same model that we use for the re-ranking. First of all embeddings of all of the paragraphs of a website are created which can then be compared to the user preferences. It works like a downsized version of the re-ranking process. A threshold for the calculated similarity score decides which paragraphs get highlighted. The highlighting only works for Medium pages right now, as we could not figure out how to generically extract the page IDs for any website. <br />
-The image below shows how the plugin looks like, when the highlighting feature is activated. It can be deactivated by just clicking on the highlight button in the center. Additionally, there is an icon button in the top left corner which allows a user to automatically upload the Google Chrome browser history for a selected time period.
+The purpose of the plugin is to provide visibly highlighted sections to the users by injecting them to a website. The highlighted paragraphs are meant to be especially interesting to a specific user according to the users preferences. This can be achieved with the same model that we use for the re-ranking. First of all, embeddings of all of the paragraphs of a website are created which can then be compared to the user preferences. It works like a downsized version of the re-ranking process. A threshold for the calculated similarity score decides which paragraphs get highlighted. The highlighting only works for Medium pages right now, as we could not figure out how to generically extract the page IDs for any website. <br />
+The image below shows how the plugin looks like, when the highlighting feature is activated. It can be deactivated by just clicking on the highlighting button in the center. Additionally, there is an icon button in the top left corner which allows a user to automatically upload the Google Chrome browser history for a selected time period.
 
 
 <p align="center">
@@ -200,7 +198,7 @@ The image below shows how the plugin looks like, when the highlighting feature i
 </p>
 
 
-This screenshot contains one example of a paragraph, which is a headline in this case, being highlighted. Because the paragraph consist of the buzzwords: "apple fruit benefits", the current users preferences might contain a lot of websites and articles related to healthy food and its benefits for the human body.
+This screenshot contains one example of a paragraph, which is a headline in this case, being highlighted. Because the paragraph consist of the buzzwords: "apple", "fruit" and "benefits", the current users preferences might contain a lot of websites and articles related to healthy food and its benefits for the human body.
 
 
 <p align="center">
@@ -210,9 +208,9 @@ This screenshot contains one example of a paragraph, which is a headline in this
 
 
 #### Authentication
-Lastly, another minor but very important feature is the authentication of users based on JWT. Both the website and the plugin have a login and a register functionality and an access or conditionally a refresh token are required to perform important actions with the backend. <br />
+Lastly, another minor but very important feature is the authentication of users based on JWT (JSON Web Tokens). Both the website and the plugin have a login and a register functionality and an access or conditionally a refresh token is required to perform important actions with the backend. <br />
 The first image below displays how the login page looks like for the plugin, while the second one shows the login page of the website.
-The login page of the plugin also has a working "Remember Me" Button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside. <br />
+The login page of the plugin also has a working "Remember me" button, because otherwise a login would be required again after pretty much every single click outside of the small plugin window. For the website we felt like this was not necessary, because it keeps running even when navigating to the outside. <br />
 
 Login page of the extension: <br />
 <p align="center">
@@ -222,7 +220,7 @@ Login page of the extension: <br />
 Login page of the website: <br />
  <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/login.png" alt="login">
 
-As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not necessary for this prototype and it made more sense for us to focus on other parts. They still remain to be seen, because the user interface just looks a lot better this way. <br /> <br />
+As you can see there are social login options for both the website and the plugin, however we did not implement these since they are not relevant for this prototype and it made more sense for us to focus on other parts of the project. They still remain to be seen, because the user interface just looks a lot better this way. <br /> <br />
 
 
 <a name="how-did-the-project-go"></a>
@@ -247,7 +245,7 @@ The topic feature was implemented to add new, more meaningful topics for our dat
 ### Limitations
 First of all, the dataset is quite restricting in its size. Because of the limited amount of articles, the variance of possible query search results can be quite low. This sequentially has an impact on the re-ranking, because if the dataset does not contain fitting articles at all, the re-ranking of these irrelevant articles will still not lead to an interesting article at the top of the list. <br />
 In the earlier section about the Search feature its mechanism for the re-ranking was explained in detail. For the optimized schema of the mechanism, we assigned three weights to the three main influencing scores which make up the final scores for the list of search result candidates/ hits. These weights for the individual scores are determined by us and therefore quite arbitrary. However, we tested different variations of the weights and feel like the current configuration enhances the overall <br /> re-ranking algorithm. <br /> 
-Another related limitation lies within the so called "User-article topic match score" which is one of the mentioned three influencing scores and thus makes up a portion of the final re-ranking score. It considers generated topics for the candidate results, however usually websites only get around 1 or 2 topics assigned to them. The topic vector of a website is therefore quite sparse and does not contain a lot of information, which makes this score less relevant for the overall re-ranking score. <br /> We try to control its impact by keeping the weight small, which worked well so far. <br /> <br />
+Another related limitation lies within the so called "user-article topic match score" which is one of the mentioned three influencing scores and thus makes up a portion of the final re-ranking score. It considers generated topics for the candidate results, however usually websites only get around 1 or 2 topics assigned to them. The topic vector of a website is therefore quite sparse and does not contain a lot of information, which makes this score less relevant for the overall re-ranking score. <br /> We try to control its impact by keeping the weight small, which worked well so far. <br /> <br />
 
 The model to generate the topics has some limitations as well. It can only generate topics for text segments with a maximum amount of 250 words. In an effort to make the assignment of topics more reliable, we split the text of the dataset websites into multiple parts of 250 words and every part gets its own topics generated for it. We then combine these topics of all the parts of a website and the just take the topics with the highest calculated score (with a maximum of 4 topics) for the website. <br /> In conclusion, the topic model will not always be very accurate and this method tries to assist in increasing this accuracy. <br /> <br />
 
