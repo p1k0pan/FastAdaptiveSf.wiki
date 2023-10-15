@@ -39,6 +39,8 @@ This section will display the core functionality of the Adaptive Storyfinder and
 
 ### Technology
 
+We use the following core technologies in this project: <br /> 
+
 **Backend**:
 - _FastAPI_
 - _Docker_
@@ -48,8 +50,8 @@ This section will display the core functionality of the Adaptive Storyfinder and
 - _Vue.js_ with the Frameworks: _Vuetify_, _BootstrapVue_ and _PrimeVue_
 - Chrome Extension with classic _HTML_ and _CSS_ + _JavaScript_
 
+We chose all of them because we either have some experiences with them (_PyTorch_ and _Vue.js_), someone in the project recommended them to us directly or indirectly (_FastAPI_), we need them in order to accomplish a project feature (a little bit of _Tensorflow_) or they are simply incredibly useful and cannot be omitted for any good reason (_Docker_ and _HuggingFace_). <br />
 
-<br />
 
 ### Database
 The original database can be found [here](https://www.kaggle.com/datasets/dorianlazar/medium-articles-dataset ). We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
