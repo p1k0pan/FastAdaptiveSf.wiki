@@ -51,7 +51,7 @@ This section will display the core functionality of the Adaptive Storyfinder and
 
 
 ### Database
-The original database can be found [here]. We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
+The original database can be found [here](https://www.kaggle.com/datasets/dorianlazar/medium-articles-dataset ). We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
 In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 Medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real Medium article website and the plain text.
 
 ### Architecture
@@ -74,6 +74,8 @@ You can view a list of the important endpoints regarding the features [here](2.-
 
 <a name="topic-feature"></a>
 #### Topic feature
+The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos).
+
 
 <a name="search-feature"></a>
 #### Search feature
