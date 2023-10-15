@@ -82,7 +82,7 @@ There are three different ways on how to upload these information to our server:
 - It can also be uploaded as a separate file containing the URLs. <br />
 - The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. <br />
 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="300" height="200">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="400">
 
 Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user.
 
@@ -97,7 +97,7 @@ We generate new, more meaningful topics for websites which can the be used to en
 To do this, we use a Bert-based pre-trained model for news category classification of 42 categories/ topics (from which we excluded a few which are too specific or unfitting). The original model to generate the topics can be found [here](https://huggingface.co/Yueh-Huan/news-category-classification-distilbert?text=Antibiotic+Residuals+Are+Still+Everywhere+Antibacterial+Chemicals+Are+Not+Just+in+Hand+Washes%2C+But+They%5C%27re+Everywhere+In+The+U.S.+Despite+the+fact+that+most+of+the+chemicals+used+in+washing+machines+and+other+surfaces+are+now+banned+from+the+market%2C+anti-antibiotic+activists+still+have+a+long+way+to+go+before+they+can+actually+get+rid+of+these+harmful+chemicals.+For+example%2C+scientists+at+Harvard+and+Oregon+have+demonstrated+that+%22triclos). <br />
 First of all, we generate these topics for all of the medium articles of the cleaned dataset using some tricks to make it more accurate (see [limitations](#limitations) section). This was done within the _experiments_ folder and allows the system to display these topics when searching for articles. The image below shows the most popular topics of the search results of an exemplary query. Thanks to this feature the articles of the search results can also be sorted according to their topics.
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png|alt=top_topics]]
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/top_topics.png" alt="top_topics" width="400">
 
 The feature is furthermore used to enhance the re-ranking algorithm and the user preferences by applying the topic generation to the search result candidates and the websites of an uploaded user history. The latter can be utilized to show a selection of articles which specifically match the topics which seem the most interesting to a user based on the uploaded histories. We use this to show some random articles of other topics as well, which are not related to the user, but can still be a useful exploration tool, most definitely when there is no user logged in in the first place. We call this feature "Topic recommendation", because it recommends articles of the dataset belonging to a certain topic or articles which might match the users interest. The realization of this feature can be seen below.
 
@@ -109,6 +109,17 @@ Usually we would display random topics in this section (except for the user spec
 
 <a name="search-feature"></a>
 #### Search feature
+
+
+
+Search feature: Search with a query that is interesting to you
+
+The Search features always rerankings the given search query hits
+→ with available user histories these will also be factored in to generate results
+     Not only relevant list results, but also one sorted according to a users preferences
+
+
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/search_results.jpg|alt=search_results]]
 
@@ -145,6 +156,18 @@ Also check out how these score calculate
 
 <a name="plugin-feature"></a>
 #### Plugin
+
+
+
+Create embeddings (with the same model) of all the paragraphs of a website 
+→ compare embeddings with user preferences / user history 
+→ threshold for similarity from which a paragraph gets highlighted
+
+
+It works on medium pages, its hard to extract pages pages html ids → look at the original storyfinder and it was very complicated, we didnt quite understand it
+
+
+
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg|alt=plugin_highlighting]]
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/highlight_example.jpg|alt=highlight_example]]
