@@ -49,10 +49,14 @@ This section will display the core functionality of the Adaptive Storyfinder and
 - Chrome Extension with classic _HTML_ and _CSS_ + _JavaScript_
 
 
+<br />
 
 ### Database
 The original database can be found [here](https://www.kaggle.com/datasets/dorianlazar/medium-articles-dataset ). We use this [Medium](https://medium.com/) database, because it is quite comprehensive and has a good degree completeness compared to others which makes it better to work with. In the early days of the project we worked with a [WikiHow](https://www.wikihow.com/Main-Page) database, that however turned out to be a lot more limiting for several aspects of the current functionality. Generally, the Medium articles seem more interesting for the users, because they have a less linear structure and feature multi media articles which differ vastly in appearance and content. <br />
 In the scope of this project is has been cleaned to fit the purpose of the system and modified by appending newly generated topics to all of the remaining articles. The final version contains a little more than 150.000 Medium articles. More concretely, the database stores the title, the authors, the original tags of an article, the newly generated topics/tags, the date of upload, the link to the real Medium article website and the plain text.
+
+
+<br />
 
 ### Architecture
 
@@ -65,6 +69,8 @@ The Backend in a broad sense deals with the realization of all of the core featu
 All of these features can be accessed by a user via two different user interface outlets in the Frontend which therefore communicates the Backend through endpoints. The **Website** is realized with Vue and allows for user login and user registration, user preference-oriented re-ranking of search query results, topic recommendations and the upload of websites which make up a big part of the user preference profiles. The **Plugin** is a Chrome Extension and allows for user login, user registration and the automatic upload of a browser history as well as the highlighting of paragraphs. <br />
 
 
+<br />
+
 ### Core functionality 
 The system shall facilitate the discovery of new, user-specific and therefore meaningful content. The so called [**History feature**](#history-feature) allows users to upload a list of websites which they previously visited or like in general, which allows us to assess their preferences. The [**Topic feature**](#topic-feature) includes generating topics for websites and articles which enables users to browse for similar articles, but also helps strengthen the generated user preference profile. Aspects of both of these features can be found in the [**Search feature**](#search-feature), where the system responds to a user search query by displaying a re-ranked list of articles which aims to mirror the preferences of said user. Finally, the [**Plugin feature**](#plugin-feature) represents a separate Chrome Extension which highlights paragraphs of Medium websites that could be especially interesting according to a users preferences. <br /> <br />
 You can view a list of the important endpoints regarding the features [here](2.-Backend-Functionality). <br /> <br />
@@ -73,7 +79,6 @@ The image below displays the homepage of the website. The core of the homepage d
  
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/homepage.jpg|alt=homepage]]
 
-<br />
 
 <a name="history-feature"></a>
 #### History feature
@@ -91,7 +96,6 @@ Apart from uploading these histories it became an important objective of us to g
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]]
 
 
-<br />
 
 <a name="topic-feature"></a>
 #### Topic feature
@@ -109,7 +113,6 @@ The feature is furthermore used to enhance the re-ranking algorithm and the user
 Usually we would display random topics in this section (except for the user specific articles), however when the server is deployed locally, it takes way too much time to generate a large selection of topic recommendations with random articles every time it is being started up. This is why we limited the available topics to "TECH" and "WELLNESS" which allows the server to load them reasonably fast. In conclusion the topic recommendation section currently always displays random articles for these two topics which change every time the server starts. In addition, when a user is logged in, a selection of articles which relate to the user preferences are being shown.
 
 
-<br />
 
 <a name="search-feature"></a>
 #### Search feature
@@ -159,7 +162,6 @@ We calculate the ratio occurrence of topics from the user and multiply it with t
 
 We have 30 histories and 10 candidates. So each candidate would do similarity with every histories and result in each article has similarity score with 30 histories. 
 
-<br />
 
 <a name="plugin-feature"></a>
 #### Plugin
