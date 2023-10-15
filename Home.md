@@ -88,9 +88,10 @@ There are three different ways on how to upload these information to our server:
 - In the plugin, the Google Chrome browser history can be uploaded automatically with a variable timespan. <br />
 - It can also be uploaded as a separate file containing the URLs. <br />
 - The last approach is to upload specific website URLs directly via a textbox. You can see this one in the image below. This approach allows users to engineer their preferences exactly how they want them to be. 
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360">
 
-Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user. <br />
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/upload.png" alt="upload" width="360" style="margin-top:-100px;">
+
+Apart from uploading these histories it became an important objective of us to give the users more control of these often quite personal information. This idea came pretty late in the project, because we became increasingly aware of the privacy concerns of the system (which would be crucial in the real, unfiltered internet) and enables a user to view all of the uploaded histories. As you can see below, they are grouped into the upload date of a history. Every one of these uploads for each date can be expanded to view the individual URLs. Single URLs or the whole history for a day can both be deleted by the user. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history_management.jpg|alt=history_management]]
 
