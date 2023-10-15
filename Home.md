@@ -136,7 +136,12 @@ The search feature contains the original idea of re-ranking search results from 
 
 First of all the concept of Bi-Encoders and Cross-encoder should be understood. <br />
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png|alt=sentence-transformers]]
+
+
+<p align="center">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/sentence-transformers.png" alt="sentence-transformers" width="600">
+</p>
+
 
 The bi-encoder is the common way to calculate similarity as everybody known. We pass two sentences independently to obtain their own embeddings then do cos-sim calculation with these two embeddings.
 
@@ -162,7 +167,9 @@ In this case, the result ignores the relevance between the query and articles. T
 
 ---
 
-[[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png|alt=optimized-schema]]
+<p align="center">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png" alt="optimized-schema" width="600">
+</p>
 
 In the optimized version, we decide to consider the re-rank score, history-article similarity, and get the final result by adding up with weights. Besides, we introduce a user-article topic match score, which is used to indicate how the user's topic preference matches an article's topic, and also add up with weights.
 
@@ -188,7 +195,7 @@ The image below shows how the plugin looks like, when the highlighting feature i
 
 
 <p align="center">
-<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg" alt="plugin_highlighting" width="600">
+<img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/plugin_highlighting.jpg" alt="plugin_highlighting" width="300" height="400">
 </p>
 
 
