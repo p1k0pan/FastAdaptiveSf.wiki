@@ -154,7 +154,7 @@ Cross-Encoders generally achieve a higher performance than Bi-Encoders, however 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
 
 
-In the displayed schema, we have a query and a dataset. The Bi-Encoder is used to allow the query to perform a cosine similarity calculation with the dataset entries and the results from the first calculated re-ranking candidates. Then we combine the query and these first calculated re-ranking candidates as pairs to apply the Cross-Encoder. This is the ideal schema the way we thought about it at first.
+In the displayed schema, we have a query and a dataset. The Bi-Encoder is used to allow the query to perform a cosine similarity calculation with the dataset entries and the results from the first calculated candidates. Then we combine the query and these first calculated re-ranking candidates as pairs to apply the Cross-Encoder. This is the ideal schema the way we thought about it at first.
 
 Afterwards, we try to integrate the user history into the newly calculated re-ranking candidates, so the final result indicates which candidates are the most relevant to the user's interest. <br /> <br />
 
@@ -162,7 +162,7 @@ Afterwards, we try to integrate the user history into the newly calculated re-ra
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
 
-In reality we implemented a schema like this. It’s actually integrating the user history into the first calculated re-ranking candidates, so the newly calculated re-ranking candidates by the Cross-Encoder are just omitted.
+In reality we implemented a schema like this. It’s actually integrating the user history into the first calculated candidates, so the newly calculated re-ranking candidates by the Cross-Encoder are just omitted.
 
 In this case, the result ignores the relevance between the query and articles which then leads to certain problems. For example, when the user has a lot of websites in the uploaded histories about health-related articles, but now the user really wants to search for something unrelated to health, for instance for "apples", but the technology company instead of the healthy fruit. With this schema, the technology-related candidates would not stand a chance in the final re-ranked results against the healthy fruit-related candidates. <br /> <br />
 
@@ -172,7 +172,7 @@ In this case, the result ignores the relevance between the query and articles wh
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png" alt="optimized-schema" width="600">
 </p>
 
-In the optimized version, we decided to consider the re-rank score, the history-article similarity and the so called user-article topic match score and get the final result by adding them up with individual weights. The newly introduced user-article topic match score is used to indicate how the users topic preferences match an articles topics. The next part explains how the history-article similarity and the user-article topic match score are calculated. <br /> <br />
+In the optimized version (which is currently in use), we decided to consider the re-rank score, the history-article similarity and the so called user-article topic match score and get the final result by adding them up with individual weights. The newly introduced user-article topic match score is used to indicate how the users topic preferences match an articles topics. The next part explains how the history-article similarity and the user-article topic match score are calculated. <br /> <br />
 
 ---
 
