@@ -86,7 +86,7 @@ The image below displays the homepage of the website. The center of the homepage
 <a name="history-feature"></a>
 #### History feature
 
-We leverage the user history or a selection of interesting websites to create user preference profiles. <br />
+We leverage the user history or a selection of interesting websites to create user preference profiles. Users can upload such a history which is then cleaned to remove websites which are not relevant to build these profiles such as URLs that point to a browser's settings. <br />
 There are three different ways on how to upload these information to our server: <br />
 - In the plugin, the Google Chrome browser history can be uploaded automatically with a variable time period. <br />
 - It can also be uploaded as a separate file containing the URLs. <br />
@@ -143,7 +143,7 @@ First of all the concept of Bi-Encoders and Cross-Encoders should be understood.
 </p>
 
 
-The Bi-Encoder is the common way to calculate a similarity. We pass two sentences independently to obtain their own embeddings and then perform a cosine similarity calculation with these two embeddings.
+The Bi-Encoder is the common way to calculate this similarity. We pass two sentences independently to obtain their own embeddings and then perform a cosine similarity calculation with these two embeddings.
 
 The Cross-Encoder treats two sentences as one pair and passes this pair to a BERT model. With help of a classifier this results in a possibility of how similar the two sentences are.
 
@@ -154,17 +154,17 @@ Cross-Encoders generally achieve a higher performance than Bi-Encoders, however 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/ideally-previous-schema.png|alt=ideally-previous-schema]]
 
 
-In the displayed schema, we have a query and a dataset. The Bi-Encoder is used to allow the query to perform a cosine similarity calculation with the dataset entries and the results from the first calculated candidates. Then we combine the query and these first calculated re-ranking candidates as pairs to apply the Cross-Encoder. This is the ideal schema the way we thought about it at first.
+In the displayed schema, we have a query and a dataset. The Bi-Encoder is used to calculate a cosine similarity with the query and the dataset entries which leads to the first candidates/ hits. Then we combine the query and these first calculated re-ranking candidates as pairs to apply the Cross-Encoder. This is the ideal schema the way we thought about it at first.
 
-Afterwards, we try to integrate the user history into the newly calculated re-ranking candidates, so the final result indicates which candidates are the most relevant to the user's interest. <br /> <br />
+Afterwards, we try to integrate the user history to further affect the newly calculated re-ranking candidates, so the final result indicates which candidates are the most relevant to the user's interests. <br /> <br />
 
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/real-previous-schema.png|alt=real-previous-schema]]
 
-In reality we implemented a schema like this. It’s actually integrating the user history into the first calculated candidates, so the newly calculated re-ranking candidates by the Cross-Encoder are just omitted.
+In reality we implemented a schema like this. It’s actually integrating the user history into the first calculated candidates, so the newly calculated re-ranking candidates by the Cross-Encoder are just omitted for this.
 
-In this case, the result ignores the relevance between the query and articles which then leads to certain problems. For example, when the user has a lot of websites in the uploaded histories about health-related articles, but now the user really wants to search for something unrelated to health, for instance for "apples", but the technology company instead of the healthy fruit. With this schema, the technology-related candidates would not stand a chance in the final re-ranked results against the healthy fruit-related candidates. <br /> <br />
+In this case, the results effectively pretty much ignore the relevance between the query and history websites which then leads to certain problems. For example, when the user has a lot of websites in the uploaded histories about health-related information, but now the user really wants to search for something unrelated to health. This could for instance be the term "apple machine", in order to find articles about the technology company and not about the healthy fruit. With this schema, the technology-related candidates would not stand a chance in the final re-ranked results against the healthy fruit-related candidates which are a lot more likely to take the higher ranks even in this case. <br /> <br />
 
 ---
 
@@ -172,17 +172,17 @@ In this case, the result ignores the relevance between the query and articles wh
 <img src="https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/optimized-schema.png" alt="optimized-schema" width="600">
 </p>
 
-In the optimized version (which is currently in use), we decided to consider the re-rank score, the history-article similarity and the so called user-article topic match score and get the final result by adding them up with individual weights. The newly introduced user-article topic match score is used to indicate how the users topic preferences match an articles topics. The next part explains how the history-article similarity and the user-article topic match score are calculated. <br /> <br />
+In the optimized version (which is currently in use), we decided to consider the re-ranking score, the history-article similarity and the so called user-article topic match score and get the final result by adding them up with individual weights. The newly introduced user-article topic match score is used to indicate how the users topic preferences match an article candidates topics. The next part explains how the history-article similarity score and the user-article topic match score are calculated. <br /> <br />
 
 ---
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/user-article-topic-match-score.png|alt=user-article-topic-match-score]]
 
-For the user-article topic match score, we calculate the occurrence ratio of topics for a user and multiply it with the occurrences of topics in multiple articles. We basically have 42 values for the occurrence ratio (because there is a maximum amount of 42 different topics) and multiply them with every topic occurrence for the articles. <br /> <br />
+For the user-article topic match score, we calculate the occurrence ratio of topics for a user based on the users visited websites and multiply it with the occurrences of topics for the candidate articles. We basically have 42 values for the occurrence ratio (because there is a maximum amount of 42 different topics generated by the topic model) and multiply them with every topic occurrence for the candidate articles. <br /> <br />
 
 [[https://github.com/p1k0pan/FastAdaptiveSf/blob/main/resources/images/history-article-similarity.png|alt=history-article-similarity]]
 
-For the history-article similarity, we can see 30 history sites and 10 result candidates in this example. Each candidate performs a similarity calculation with every history site which results in each article having a similarity score with the 30 history sites. <br /> <br />
+For the history-article score, we calculate the similarity between history websites and candidate articles. An example is shown in the image above where we can see 30 history entries and 10 result candidates. Each candidate performs a similarity calculation with every history website which results in each candidate article having an average similarity score with the 30 history entries. <br /> <br />
 
 ---
 
